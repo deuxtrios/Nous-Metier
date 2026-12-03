@@ -1,9 +1,16 @@
 import React, { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
+import auth from "../src/lib/auth-helper";
 
-export default function Header({ signedIn = false, onSignOut }) {
+export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const close = () => setMenuOpen(false);
+  const navigate = useNavigate();
+  useLocation();
+  const jwt = auth.isAuthenticated();
+  const signedIn = !!jwt;
+  const initials = signedIn ? jwt.user.name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase() : "";
+  const onSignOut = () => auth.clearJWT(() => navigate("/"));
 
   return (
     <header className="topbar">
@@ -18,13 +25,14 @@ export default function Header({ signedIn = false, onSignOut }) {
           <NavLink to="/jobs">Find Jobs</NavLink>
           <NavLink to="/about">About</NavLink>
           <NavLink to="/contact">Contact</NavLink>
+          {signedIn && <NavLink to="/users">Users</NavLink>}
         </nav>
 
         {signedIn ? (
           <div className="account">
             <Link to="/post-job" className="btn secondary">+ Post a Job</Link>
-            <Link to="/applications" className="linkbtn">My Applications</Link>
-            <Link to="/profile" className="avatar" aria-label="My profile">NM</Link>
+            <NavLink to="/profile" className="linkbtn">My Profile</NavLink>
+            <Link to="/profile" className="avatar" aria-label="My profile">{initials}</Link>
             <button type="button" className="linkbtn" onClick={onSignOut}>Sign out</button>
           </div>
         ) : (
@@ -56,6 +64,7 @@ export default function Header({ signedIn = false, onSignOut }) {
           {signedIn ? (
             <>
               <Link to="/dashboard" className="linkbtn" onClick={close}>Dashboard</Link>
+              <Link to="/users" className="linkbtn" onClick={close}>Users</Link>
               <Link to="/applications" className="linkbtn" onClick={close}>My Applications</Link>
               <Link to="/profile" className="linkbtn" onClick={close}>My profile</Link>
               <Link to="/post-job" className="linkbtn" onClick={close}>+ Post a Job</Link>

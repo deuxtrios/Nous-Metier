@@ -1,24 +1,42 @@
 import Job from "../models/job.model.js";
+import extend from "lodash/extend.js";
 import errorHandler from "../helpers/dbErrorHandler.js";
+import formidable from "formidable";
+import fs from "fs";
+import path from "path";
 
-const create = async (req, res) => {
-    const job = new Job(req.body);
-    job.postedBy = req.auth._id;
-
-    try {
-        await job.save();
-        return res.status(200).json(job);
-    }
-    catch (err) {
-        return res.status(400).json({
-            error: errorHandler.getErrorMessage(err),
-        });
-    }
+const create = (req, res) => {
+    let form = formidable({ keepExtensions: true });
+    form.parse(req, async (err, fields, files) => {
+        if (err) {
+            return res.status(400).json({
+                error: "Image could not be uploaded",
+            });
+        }
+        Object.keys(fields).forEach((key) => (fields[key] = fields[key][0]));
+        Object.keys(files).forEach((key) => (files[key] = files[key][0]));
+        let job = new Job(fields);
+        job.postedBy = req.auth._id;
+        if (files.image) {
+            job.image.data = fs.readFileSync(files.image.filepath);
+            job.image.contentType = files.image.mimetype;
+        }
+        try {
+            let result = await job.save();
+            result.image = undefined;
+            return res.status(200).json(result);
+        }
+        catch (err) {
+            return res.status(400).json({
+                error: errorHandler.getErrorMessage(err),
+            });
+        }
+    });
 };
 
 const list = async (req, res) => {
     try {
-        let jobs = await Job.find().sort({ created: -1 });
+        let jobs = await Job.find().select("-image").sort({ created: -1 });
         res.json(jobs);
     }
     catch (err) {
@@ -46,21 +64,50 @@ const jobByID = async (req, res, next, id) => {
 };
 
 const read = (req, res) => {
+    req.job.image = undefined;
     return res.json(req.job);
 };
 
-const update = async (req, res) => { 
-    try {
-        req.job.set(req.body);
-        req.job.updated = Date.now();
-        await req.job.save();
-        res.json(req.body);
+const photo = (req, res, next) => {
+    if (req.job.image && req.job.image.data) {
+        res.set("Content-Type", req.job.image.contentType);
+        return res.send(req.job.image.data);
     }
-    catch (err) {
-        return res.status(400).json({
-            error: errorHandler.getErrorMessage(err),
-        });
-    }
+    next();
+};
+
+const defaultPhoto = (req, res) => {
+    return res.sendFile(path.join(process.cwd(), "client/public/nous-metier-icon.svg"));
+};
+
+const update = (req, res) => {
+    let form = formidable({ keepExtensions: true });
+    form.parse(req, async (err, fields, files) => {
+        if (err) {
+            return res.status(400).json({
+                error: "Image could not be uploaded",
+            });
+        }
+        Object.keys(fields).forEach((key) => (fields[key] = fields[key][0]));
+        Object.keys(files).forEach((key) => (files[key] = files[key][0]));
+        let job = req.job;
+        job = extend(job, fields);
+        job.updated = Date.now();
+        if (files.image) {
+            job.image.data = fs.readFileSync(files.image.filepath);
+            job.image.contentType = files.image.mimetype;
+        }
+        try {
+            let result = await job.save();
+            result.image = undefined;
+            res.json(result);
+        }
+        catch (err) {
+            return res.status(400).json({
+                error: errorHandler.getErrorMessage(err),
+            });
+        }
+    });
 };
 
 const remove = async (req, res) => {
@@ -86,4 +133,4 @@ const isPoster = (req, res, next) => {
     next();
 };
 
-export default { create, list, jobByID, read, update, remove, isPoster };
+export default { create, list, jobByID, read, photo, defaultPhoto, update, remove, isPoster };

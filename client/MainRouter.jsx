@@ -7,6 +7,7 @@ import FindJobs, { JobDetail, ApplyJob } from "./src/findJobs";
 import About from "./src/about";
 import Contact from "./src/contact";
 import SignIn from "./src/signIn";
+import Users from "./src/users";
 import SignUp from "./src/signUp";
 import Dashboard from "./src/dashboard";
 import MyApplications from "./src/myApplication";
@@ -25,9 +26,11 @@ const MainRouter = () => (
       <Route path="/signin" element={<SignIn />} />
       <Route path="/signup" element={<SignUp />} />
       <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/users" element={<Users />} />
       <Route path="/applications" element={<MyApplications />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/post-job" element={<PostJob />} />
+      <Route path="/jobs/:id/edit" element={<PostJob />} />
       <Route path="*" element={<Home />} />
     </Route>
   </Routes>

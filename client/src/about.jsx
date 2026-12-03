@@ -1,21 +1,14 @@
 import React from "react";
 
-const pageTitleStyle = {
-  color: "rgb(24, 35, 56)",
-  fontWeight: 600,
-  fontStyle: "normal",
-  fontSize: 32,
-};
-
 const headingStyle = {
-  color: "rgb(24, 35, 56)",
+  color: "var(--ink)",
   fontWeight: 700,
   fontStyle: "normal",
   fontSize: 24,
 };
 
 const bodyTextStyle = {
-  color: "rgb(100, 112, 132)",
+  color: "var(--muted)",
   fontWeight: 400,
   fontStyle: "normal",
   fontSize: 16,
@@ -25,12 +18,13 @@ export default function About() {
   return (
     <section id="about" className="page active" aria-label="About">
 
-      <div className="pageintro">
-        <span className="eyebrow">THE PROJECT</span>
-        <h1 data-template-id="about-title" className="canva-text" style={pageTitleStyle}>
-          About Nous Metier
-        </h1>
-        <p className="soft">A student-built concept for finding Canadian work without borders.</p>
+      <div className="photo-banner">
+        <img src="/images/about-banner.jpg" width="1000" height="300" alt="Team members putting their hands together" />
+        <div>
+          <span className="eyebrow">About us</span>
+          <h1>About Nous Métier</h1>
+          <p>A student-built job site for finding Canadian work without borders.</p>
+        </div>
       </div>
 
       <div className="splitbox">

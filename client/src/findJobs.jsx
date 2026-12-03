@@ -1,24 +1,18 @@
-import React, { useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import jobs from "./data/jobs";
+import React, { useState, useEffect } from "react";
+import { Link, useParams, useNavigate, useLocation } from "react-router-dom";
+import { list, read, remove } from "./api/api-job";
+import auth from "./lib/auth-helper";
 import JobCard from "../components/JobCard";
 
-const pageTitleStyle = {
-  color: "rgb(24, 35, 56)",
-  fontWeight: 600,
-  fontStyle: "normal",
-  fontSize: 32,
-};
-
 const headingStyle = {
-  color: "rgb(24, 35, 56)",
+  color: "var(--ink)",
   fontWeight: 700,
   fontStyle: "normal",
   fontSize: 24,
 };
 
 const bodyTextStyle = {
-  color: "rgb(100, 112, 132)",
+  color: "var(--muted)",
   fontWeight: 400,
   fontStyle: "normal",
   fontSize: 16,
@@ -30,15 +24,27 @@ const bodyTextStyle = {
    ========================================================= */
 export default function FindJobs() {
   const PAGE_SIZE = 4;
+  // search words sent from the home page (if any)
+  const start = useLocation().state || {};
   const [values, setValues] = useState({
-    keyword: "",
-    location: "",
-    type: "",
-    category: "",
+    keyword: start.keyword || "",
+    location: start.location || "",
+    type: start.type || "",
+    category: start.category || "",
     abroad: false,
     types: []
   });
   const [page, setPage] = useState(1);
+  const [jobs, setJobs] = useState([]);
+
+  useEffect(() => {
+    const abortController = new AbortController();
+    const signal = abortController.signal;
+    list(signal).then((data) => {
+      if (data && !data.error) setJobs(data);
+    });
+    return () => abortController.abort();
+  }, []);
 
   const handleChange = name => event => {
     const value = event.target.type === "checkbox" ? event.target.checked : event.target.value;
@@ -61,7 +67,7 @@ export default function FindJobs() {
   const results = jobs.filter(job => {
     const text = (job.title + " " + job.description + " " + job.category).toLowerCase();
     return (!values.keyword || text.includes(values.keyword.toLowerCase()))
-      && (!values.location || job.city.toLowerCase().includes(values.location.toLowerCase()))
+      && (!values.location || job.location.toLowerCase().includes(values.location.toLowerCase()))
       && (!values.type || job.type === values.type)
       && (!values.category || job.category === values.category)
       && (!values.abroad || job.abroad)
@@ -76,7 +82,7 @@ export default function FindJobs() {
 
       <div className="pageintro">
         <span className="eyebrow">DISCOVER OPPORTUNITIES</span>
-        <h1 data-template-id="jobs-title" className="canva-text" style={pageTitleStyle}>
+        <h1 data-template-id="jobs-title" className="canva-text">
           Find Jobs
         </h1>
         <p data-template-id="jobs-subtitle" className="canva-text" style={bodyTextStyle}>
@@ -91,7 +97,7 @@ export default function FindJobs() {
         </div>
         <div>
           <label htmlFor="jobsLocation">Location</label>
-          <input id="jobsLocation" placeholder="[City]" value={values.location} onChange={handleChange("location")} />
+          <input id="jobsLocation" placeholder="City or province" value={values.location} onChange={handleChange("location")} />
         </div>
         <div>
           <label htmlFor="jobsType">Job type</label>
@@ -134,8 +140,7 @@ export default function FindJobs() {
 
           <div className="filter-group">
             <label htmlFor="filterPay">Minimum pay</label>
-            <input id="filterPay" type="number" min="0" placeholder="[Minimum pay]" />
-            <p className="soft text-xs mt-2">Sample listings show pay as a placeholder.</p>
+            <input id="filterPay" type="number" min="0" placeholder="e.g. 17" />
           </div>
 
           <div className="filter-group">
@@ -150,7 +155,7 @@ export default function FindJobs() {
           </div>
 
           <div id="resultsGrid" className="jobgrid">
-            {shown.map(job => <JobCard key={job.id} job={job} />)}
+            {shown.map(job => <JobCard key={job._id} job={job} />)}
           </div>
           <p id="noResults" className="card p-7 soft" hidden={results.length > 0}>No matching jobs. Try clearing your filters.</p>
 
@@ -173,13 +178,33 @@ export default function FindJobs() {
 export function JobDetail() {
   const { id } = useParams();
   const [saved, setSaved] = useState(false);
-  const job = jobs.find(j => j.id === id);
+  const [job, setJob] = useState(null);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+  const jwt = auth.isAuthenticated();
+
+  useEffect(() => {
+    const abortController = new AbortController();
+    const signal = abortController.signal;
+    read({ jobId: id }, signal).then((data) => {
+      if (data && data.error) setError(data.error);
+      else if (data) setJob(data);
+    });
+    return () => abortController.abort();
+  }, [id]);
+
+  const deleteJob = () => {
+    if (!window.confirm("Delete this job?")) return;
+    remove({ jobId: id }, { t: jwt.token }).then((data) => {
+      if (data && !data.error) navigate("/jobs");
+    });
+  };
 
   if (!job) {
     return (
       <section className="page active">
         <Link to="/jobs" className="back">← Back to jobs</Link>
-        <p className="card p-7 soft">Job not found.</p>
+        <p className="card p-7 soft">{error ? "Job not found." : "Loading..."}</p>
       </section>
     );
   }
@@ -193,14 +218,14 @@ export function JobDetail() {
 
         <article className="card detail-main">
           <div className="flex gap-4 items-center">
-            <div className="company-icon" aria-hidden="true">[C]</div>
+            <img className="company-logo" src={"/api/jobs/photo/" + job._id} alt={job.company} width="64" height="64" />
             <div>
               <h1 id="detailTitle" className="text-3xl mb-1">{job.title}</h1>
               <p id="detailCompany" className="soft mb-0">{job.company}</p>
             </div>
           </div>
 
-          <p id="detailLocation" className="soft mt-4">{job.city}</p>
+          <p id="detailLocation" className="soft mt-4">{job.location}</p>
           <div id="detailTags" className="tags">
             <span className="tag">{job.type}</span>
             <span className="tag">{job.category}</span>
@@ -225,7 +250,7 @@ export function JobDetail() {
             <h2 data-template-id="schedule-heading" className="canva-text" style={headingStyle}>
               Schedule
             </h2>
-            <p id="detailSchedule">{job.schedule}</p>
+            <p id="detailSchedule">{job.schedule || "Flexible"}</p>
           </section>
         </article>
 
@@ -235,17 +260,24 @@ export function JobDetail() {
 
           <div className="profile-row">
             <strong>Start date</strong>
-            <span id="detailStart">{job.start}</span>
+            <span id="detailStart">{job.startDate ? new Date(job.startDate).toLocaleDateString("en-CA", { timeZone: "UTC" }) : "Flexible"}</span>
           </div>
           <div className="profile-row">
             <strong>Apply-by date</strong>
-            <span id="detailDeadline">{job.deadline}</span>
+            <span id="detailDeadline">{job.applyBy ? new Date(job.applyBy).toLocaleDateString("en-CA", { timeZone: "UTC" }) : "Open"}</span>
           </div>
 
-          <Link to={`/jobs/${job.id}/apply`} id="applyButton" className="btn">Apply now</Link>
+          <Link to={`/jobs/${job._id}/apply`} id="applyButton" className="btn">Apply now</Link>
           <button type="button" id="saveButton" className="btn secondary" aria-pressed={saved} onClick={() => setSaved(!saved)}>
             <span id="saveText">{saved ? "Saved job" : "Save job"}</span>
           </button>
+
+          {jwt && job.postedBy === jwt.user._id && (
+            <div className="flex gap-2 mt-4">
+              <Link to={`/jobs/${job._id}/edit`} className="btn quiet">Edit job</Link>
+              <button type="button" className="btn quiet" onClick={deleteJob}>Delete</button>
+            </div>
+          )}
         </aside>
 
       </div>
@@ -259,15 +291,24 @@ export function JobDetail() {
    ========================================================= */
 export function ApplyJob() {
   const { id } = useParams();
-  const job = jobs.find(j => j.id === id) || jobs[0];
+  const [job, setJob] = useState({ title: "", company: "", location: "", type: "", category: "" });
+
+  useEffect(() => {
+    const abortController = new AbortController();
+    const signal = abortController.signal;
+    read({ jobId: id }, signal).then((data) => {
+      if (data && !data.error) setJob(data);
+    });
+    return () => abortController.abort();
+  }, [id]);
 
   return (
     <section id="apply" className="page active" aria-label="Apply">
 
-      <Link to={`/jobs/${job.id}`} className="back" id="applyBack">← Back to job</Link>
+      <Link to={`/jobs/${id}`} className="back" id="applyBack">← Back to job</Link>
 
       <div className="pageintro">
-        <h1 data-template-id="apply-title" className="canva-text" style={pageTitleStyle}>
+        <h1 data-template-id="apply-title" className="canva-text">
           Apply for this job
         </h1>
         <p data-template-id="apply-subtitle" className="canva-text" style={bodyTextStyle}>
@@ -281,15 +322,15 @@ export function ApplyJob() {
           <div className="fields">
             <div className="field">
               <label htmlFor="appName">Full name</label>
-              <input id="appName" required placeholder="[Full name]" autoComplete="name" />
+              <input id="appName" required placeholder="Full name" autoComplete="name" />
             </div>
             <div className="field">
               <label htmlFor="appEmail">Email</label>
-              <input id="appEmail" type="email" required placeholder="[Email address]" autoComplete="email" />
+              <input id="appEmail" type="email" required placeholder="you@example.com" autoComplete="email" />
             </div>
             <div className="field">
               <label htmlFor="appCountry">Country you live in</label>
-              <input id="appCountry" required placeholder="[Country]" />
+              <input id="appCountry" required placeholder="Country" />
             </div>
             <div className="field">
               <label htmlFor="appAvailable">Available from</label>
@@ -297,7 +338,7 @@ export function ApplyJob() {
             </div>
             <div className="field full">
               <label htmlFor="appResume">Resume link</label>
-              <input id="appResume" type="url" required placeholder="https://[resume-link]" />
+              <input id="appResume" type="url" required placeholder="https://" />
             </div>
             <div className="field full">
               <label htmlFor="appMessage">Message</label>
@@ -315,7 +356,7 @@ export function ApplyJob() {
         <aside className="card help">
           <span className="eyebrow">YOU'RE APPLYING TO</span>
           <h2 id="applyJobTitle" className="mt-3">{job.title}</h2>
-          <p id="applyJobCompany" className="soft">{job.company} · {job.city}</p>
+          <p id="applyJobCompany" className="soft">{job.company} · {job.location}</p>
           <div id="applyJobTags" className="tags">
             <span className="tag">{job.type}</span>
             <span className="tag">{job.category}</span>

@@ -5,23 +5,23 @@ const theme = createTheme({
     palette: {
         mode: 'light',
         primary: {
-            light: '#5c67a3',
-            main: '#3f4771',
-            dark: '#2e355b',
+            light: '#5b82e8',
+            main: '#2457d6',
+            dark: '#1b44ad',
             contrastText: '#fff',
         },
         secondary: {
-            light: '#ff79b0',
-            main: '#ff4081',
-            dark: '#c60055',
-            contrastText: '#000',
+            light: '#f3c49a',
+            main: '#e89956',
+            dark: '#b9651e',
+            contrastText: '#12263f',
         },
     },
     typography: {
-
+        fontFamily: '"Inter", system-ui, "Segoe UI", Roboto, sans-serif',
     },
     custom: {
-        openTitle: '#3f4771',
+        openTitle: '#12263f',
         protectedTitle: pink[400],
     },
 })

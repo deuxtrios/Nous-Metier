@@ -1,179 +1,231 @@
-import React from "react";
-import { Link } from 'react-router-dom';
-import jobs from '../src/data/jobs';
-import JobCard from './JobCard';
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { list } from "../src/api/api-job";
+import JobCard from "./JobCard";
 
-const eyebrowStyle = {
-  color: "rgb(49, 91, 186)",
-  fontWeight: 700,
-  fontStyle: "normal",
-  fontSize: 16,
-};
+// design photos are saved in client/public/images (free photos from pexels.com)
+// job pictures are different: they are saved in MongoDB with each job
 
-const heroTitleStyle = {
-  color: "rgb(24, 35, 56)",
-  fontWeight: 600,
-  fontStyle: "normal",
-  fontSize: 32,
-};
-
-const headingStyle = {
-  color: "rgb(24, 35, 56)",
-  fontWeight: 700,
-  fontStyle: "normal",
-  fontSize: 24,
-};
-
-const bodyTextStyle = {
-  color: "rgb(100, 112, 132)",
-  fontWeight: 400,
-  fontStyle: "normal",
-  fontSize: 16,
-};
-
-const labelStyle = {
-  color: "rgb(52, 66, 87)",
-  fontWeight: 700,
-  fontStyle: "normal",
-  fontSize: 16,
-};
-
-const primaryButtonStyle = {
-  background: "rgb(49, 91, 186)",
-  color: "rgb(255, 255, 255)",
-  fontWeight: 700,
-  fontStyle: "normal",
-  fontSize: 16,
-};
-
-const secondaryButtonStyle = {
-  background: "rgb(255, 255, 255)",
-  color: "rgb(49, 91, 186)",
-  fontWeight: 700,
-  fontStyle: "normal",
-  fontSize: 16,
-};
+// the categories shown on the home page
+const categories = [
+  { name: "Food service", img: "/images/cat-food-service.jpg", alt: "Barista making coffee in a cafe" },
+  { name: "Retail", img: "/images/cat-retail.jpg", alt: "Store worker arranging clothes" },
+  { name: "Warehouse", img: "/images/cat-warehouse.jpg", alt: "Workers moving boxes in a warehouse" },
+  { name: "Hospitality", img: "/images/cat-hospitality.jpg", alt: "Smiling customer service team" },
+  { name: "Office", img: "/images/cat-office.jpg", alt: "Office team shaking hands at a meeting" },
+  { name: "Events", img: "/images/cat-events.jpg", alt: "Volunteers setting up an event" },
+];
 
 const Home = () => {
+  const [jobs, setJobs] = useState([]);
+  const [values, setValues] = useState({ keyword: "", location: "" });
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const abortController = new AbortController();
+    const signal = abortController.signal;
+    list(signal).then((data) => {
+      if (data && !data.error) setJobs(data);
+    });
+    return () => abortController.abort();
+  }, []);
+
+  const handleChange = name => event => {
+    setValues({ ...values, [name]: event.target.value });
+  };
+
+  // go to the Find Jobs page and send the search words with it
+  const handleSearch = (e) => {
+    e.preventDefault();
+    navigate("/jobs", { state: values });
+  };
+
+  // count how many jobs are in a category
+  const countJobs = (name) => jobs.filter(job => job.category === name).length;
+
   return (
     <section id="home" className="page active" aria-label="Home">
 
-      <div className="hero">
-        <div>
-          <span className="eyebrow" data-template-id="hero-eyebrow" style={eyebrowStyle}>
-            CANADIAN OPPORTUNITIES · OPEN TO EVERYONE
-          </span>
-          <h1 data-template-id="hero-title" className="canva-text" style={heroTitleStyle}>
-            Find work in Canada, from anywhere
-          </h1>
-          <p data-template-id="hero-subtitle" className="canva-text" style={bodyTextStyle}>
-            Discover and apply to Canadian one-day, part-time, and full-time jobs—whether you live in Canada or abroad.
-          </p>
+      {/* top hero */}
+      <div className="band hero-band">
+        <div className="hero">
+          <div>
+            <span className="eyebrow">Canadian jobs · open to everyone</span>
+            <h1>
+              Find work that <span>fits your life</span>, in Canada or from anywhere
+            </h1>
+            <p>
+              One-day gigs, part-time shifts and full-time careers. Search, apply and get hired, whether you live in Canada or abroad.
+            </p>
 
-          <div className="flex flex-wrap gap-3 mt-6">
-            <Link className="btn canva-button" to="/signup" data-template-id="hero-signup" style={primaryButtonStyle}>
-              Create free account
-            </Link>
-            <Link className="btn secondary canva-button" to="/jobs" data-template-id="hero-browse" style={secondaryButtonStyle}>
-              Browse jobs
-            </Link>
+            <form className="hero-search" role="search" onSubmit={handleSearch}>
+              <div>
+                <label htmlFor="homeKeyword">Job title or keyword</label>
+                <input id="homeKeyword" placeholder="Job title or keyword" value={values.keyword} onChange={handleChange("keyword")} />
+              </div>
+              <div>
+                <label htmlFor="homeLocation">City or province</label>
+                <input id="homeLocation" placeholder="City or province" value={values.location} onChange={handleChange("location")} />
+              </div>
+              <button className="btn" type="submit">Search jobs</button>
+            </form>
+
+            <div className="chips">
+              <span>Popular:</span>
+              <Link className="chip" to="/jobs" state={{ keyword: "Barista" }}>Barista</Link>
+              <Link className="chip" to="/jobs" state={{ keyword: "Warehouse" }}>Warehouse</Link>
+              <Link className="chip" to="/jobs" state={{ type: "Part-time" }}>Part-time</Link>
+              <Link className="chip" to="/jobs" state={{ type: "One-day" }}>One-day</Link>
+            </div>
+          </div>
+
+          <div className="hero-art">
+            <img
+              className="hero-photo big"
+              src="/images/hero-cafe.jpg"
+              width="560"
+              height="450"
+              alt="Smiling cafe worker holding a fresh pastry"
+            />
+            <img
+              className="hero-photo small"
+              src="/images/hero-warehouse.jpg"
+              width="300"
+              height="230"
+              loading="lazy"
+              alt="Warehouse worker holding a tablet"
+            />
+
+            <div className="float-card one">
+              <span className="dot-icon orange" aria-hidden="true">N</span>
+              <div>
+                <strong>{jobs.length} jobs open now</strong>
+                <small>New jobs every week</small>
+              </div>
+            </div>
+
+            <div className="float-card two">
+              <span className="dot-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>Apply from anywhere</strong>
+                <small>Many jobs are open to applicants abroad</small>
+              </div>
+            </div>
           </div>
         </div>
-
-        <div className="hero-art" role="img" aria-label="Diverse young people working together in a café">
-          <img
-            data-template-id="hero-image"
-            className="canva-image"
-            loading="lazy"
-            src="https://images.pexels.com/photos/3184423/pexels-photo-3184423.jpeg?auto=compress&cs=tinysrgb&w=1280"
-            alt="Diverse young people working together in a café"
-          />
-        </div>
       </div>
 
+      {/* three reasons to use the site */}
+      <div className="perks">
+        <article className="card perk">
+          <span className="dot-icon orange" aria-hidden="true">1</span>
+          <div>
+            <h2>Work on your schedule</h2>
+            <p>One-day, part-time and full-time jobs in one place.</p>
+          </div>
+        </article>
+        <article className="card perk">
+          <span className="dot-icon" aria-hidden="true">2</span>
+          <div>
+            <h2>Open to the world</h2>
+            <p>See which employers welcome applicants living outside Canada.</p>
+          </div>
+        </article>
+        <article className="card perk">
+          <span className="dot-icon orange" aria-hidden="true">3</span>
+          <div>
+            <h2>Free for job seekers</h2>
+            <p>Create an account, save jobs and apply at no cost.</p>
+          </div>
+        </article>
+      </div>
 
-      <form id="homeSearch" className="searchbox card" role="search">
-        <div>
-          <label htmlFor="homeKeyword" data-template-id="home-keyword-label" className="canva-text" style={labelStyle}>
-            Keyword
-          </label>
-          <input id="homeKeyword" placeholder="Job title or keyword" />
-        </div>
-        <div>
-          <label htmlFor="homeLocation" data-template-id="home-location-label" className="canva-text" style={labelStyle}>
-            Location
-          </label>
-          <input id="homeLocation" placeholder="[City]" />
-        </div>
-        <div>
-          <label htmlFor="homeType" data-template-id="home-type-label" className="canva-text" style={labelStyle}>
-            Job type
-          </label>
-          <select id="homeType">
-            <option value="">All types</option>
-            <option>One-day</option>
-            <option>Part-time</option>
-            <option>Full-time</option>
-          </select>
-        </div>
-        <button className="btn canva-button" type="submit" data-template-id="home-search-button" style={primaryButtonStyle}>
-          Search jobs
-        </button>
-      </form>
-
-
+      {/* categories with photos */}
       <div className="sectionhead">
-        <h2 data-template-id="categories-heading" className="canva-text" style={headingStyle}>
-          Browse by category
-        </h2>
+        <div>
+          <span className="eyebrow">Explore</span>
+          <h2>Browse by category</h2>
+        </div>
+        <Link to="/jobs" className="btn secondary small">All jobs</Link>
       </div>
 
-      <div className="categories" id="categories">
-        <button className="category" data-category="Food service" type="button"><span aria-hidden="true">◫</span>Food service</button>
-        <button className="category" data-category="Retail" type="button"><span aria-hidden="true">▦</span>Retail</button>
-        <button className="category" data-category="Warehouse" type="button"><span aria-hidden="true">▤</span>Warehouse</button>
-        <button className="category" data-category="Hospitality" type="button"><span aria-hidden="true">◇</span>Hospitality</button>
-        <button className="category" data-category="Office" type="button"><span aria-hidden="true">▧</span>Office</button>
-        <button className="category" data-category="Events" type="button"><span aria-hidden="true">✳</span>Events</button>
+      <div className="categories">
+        {categories.map(cat => (
+          <Link key={cat.name} className="category" to="/jobs" state={{ category: cat.name }}>
+            <img src={cat.img} width="380" height="210" loading="lazy" alt={cat.alt} />
+            <span>
+              {cat.name}
+              <small>{countJobs(cat.name)} open {countJobs(cat.name) === 1 ? "job" : "jobs"}</small>
+            </span>
+          </Link>
+        ))}
       </div>
 
-
+      {/* newest jobs from the database */}
       <div className="sectionhead">
-        <h2 data-template-id="latest-heading" className="canva-text" style={headingStyle}>
-          Latest jobs
-        </h2>
-        <Link to="/jobs" className="linkbtn">View all →</Link>
+        <div>
+          <span className="eyebrow">Just posted</span>
+          <h2>Latest jobs</h2>
+        </div>
+        <Link to="/jobs" className="btn secondary small">View all jobs</Link>
       </div>
 
       <div id="latestJobs" className="jobgrid">
-        {jobs.slice(0, 3).map(job => <JobCard key={job.id} job={job} />)}
+        {jobs.slice(0, 6).map(job => <JobCard key={job._id} job={job} />)}
+        {jobs.length === 0 && <p className="soft">No jobs posted yet.</p>}
       </div>
 
+      {/* how it works */}
+      <div className="band steps-band">
+        <div className="steps">
+          <img src="/images/how-it-works.jpg" width="560" height="440" loading="lazy" alt="Young woman smiling while looking for jobs on her laptop" />
+          <div>
+            <span className="eyebrow">How it works</span>
+            <h2>Get hired in three simple steps</h2>
+            <ol>
+              <li>
+                <b aria-hidden="true">1</b>
+                <div>
+                  <h3>Create your free account</h3>
+                  <p>Sign up as a job seeker in less than a minute.</p>
+                </div>
+              </li>
+              <li>
+                <b aria-hidden="true">2</b>
+                <div>
+                  <h3>Find the right job</h3>
+                  <p>Search by keyword, city, job type or category.</p>
+                </div>
+              </li>
+              <li>
+                <b aria-hidden="true">3</b>
+                <div>
+                  <h3>Apply and get hired</h3>
+                  <p>Send your application and track it from your dashboard.</p>
+                </div>
+              </li>
+            </ol>
+            <Link className="btn" to="/signup">Create free account</Link>
+          </div>
+        </div>
+      </div>
 
-      <div className="splitbox">
-        <article className="card">
-          <h2 data-template-id="seeker-heading" className="canva-text" style={headingStyle}>
-            For job seekers
-          </h2>
-          <p data-template-id="seeker-copy" className="canva-text" style={bodyTextStyle}>
-            Explore roles that fit your availability and apply from wherever you live.
-          </p>
-          <Link className="btn secondary canva-button" to="/jobs" data-template-id="seeker-cta" style={secondaryButtonStyle}>
-            Find a job
-          </Link>
-        </article>
-
-        <article className="card">
-          <h2 data-template-id="employer-heading" className="canva-text" style={headingStyle}>
-            For employers
-          </h2>
-          <p data-template-id="employer-copy" className="canva-text" style={bodyTextStyle}>
-            Create a clear listing and reach candidates in Canada and beyond.
-          </p>
-          <Link className="btn secondary canva-button" to="/post-job" data-template-id="employer-cta" style={secondaryButtonStyle}>
-            Post a Job
-          </Link>
-        </article>
+      {/* employer section */}
+      <div className="band employer-band">
+        <div className="employer">
+          <div>
+            <span className="eyebrow">For employers</span>
+            <h2>Find great people for your team</h2>
+            <p>Post a job in minutes and reach job seekers in Canada and around the world.</p>
+            <ul>
+              <li>Add your company logo and job details</li>
+              <li>Choose one-day, part-time or full-time</li>
+              <li>Edit or remove your posting at any time</li>
+            </ul>
+            <Link className="btn" to="/post-job">Post a job</Link>
+          </div>
+          <img src="/images/employers.jpg" width="560" height="380" loading="lazy" alt="Employer shaking hands with a new team member" />
+        </div>
       </div>
 
     </section>

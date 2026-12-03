@@ -41,6 +41,11 @@ const JobSchema = new mongoose.Schema({
         default: false
     },
 
+    image: {
+        data: Buffer,
+        contentType: String
+    },
+
     description: {
         type: String,
         trim: true,
