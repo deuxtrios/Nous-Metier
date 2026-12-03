@@ -51,7 +51,6 @@ const Home = () => {
         <div className="hero">
           <div>
             <span className="eyebrow">Canadian jobs · open to everyone</span>
-            <p>New jobs are added every week!</p>
             <h1>
               Find work that <span>fits your life</span>, in Canada or from anywhere
             </h1>
