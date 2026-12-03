@@ -1,14 +1,7 @@
 import React from "react";
 
-const pageTitleStyle = {
-  color: "rgb(24, 35, 56)",
-  fontWeight: 600,
-  fontStyle: "normal",
-  fontSize: 32,
-};
-
 const bodyTextStyle = {
-  color: "rgb(100, 112, 132)",
+  color: "var(--muted)",
   fontWeight: 400,
   fontStyle: "normal",
   fontSize: 16,
@@ -19,7 +12,7 @@ export default function MyApplication() {
     <section id="applications" className="page active" aria-label="My Applications">
 
       <div className="pageintro">
-        <h1 data-template-id="applications-title" className="canva-text" style={pageTitleStyle}>
+        <h1 data-template-id="applications-title" className="canva-text">
           My Applications
         </h1>
         <p data-template-id="applications-subtitle" className="canva-text" style={bodyTextStyle}>

@@ -14,6 +14,19 @@ const User = new mongoose.Schema({
         match: [/.+@.+\..+/, 'Please fill a valid email address'],
         required: 'Email is required'
     },
+    phone: {
+        type: String,
+        trim: true
+    },
+    country: {
+        type: String,
+        trim: true
+    },
+    accountType: {
+        type: String,
+        enum: ['Job seeker', 'Employer'],
+        default: 'Job seeker'
+    },
     hashed_password: {
         type: String,
         required: 'Password is required'

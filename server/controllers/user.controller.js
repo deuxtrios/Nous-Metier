@@ -18,7 +18,7 @@ const create = async (req, res) => {
 
 const list = async (req, res) => {
     try {
-        let user = await User.find().select("name email created updated");
+        let user = await User.find().select("name email accountType created updated");
         res.json(user);
     } catch (err) {
         return res.status(400).json({
