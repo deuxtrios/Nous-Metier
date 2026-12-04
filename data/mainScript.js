@@ -1,7 +1,5 @@
 export default function mainInit() {
-    /* =========================================================
-        DATA
-        ========================================================= */
+    /* DATA */
     const jobs = [
         {
         id: "food-service",
@@ -126,9 +124,7 @@ export default function mainInit() {
     ];
 
 
-    /* =========================================================
-        HELPERS
-        ========================================================= */
+    /* HELPERS */
     const $ = id => document.getElementById(id);
 
     const isPlaceholder = value => value.startsWith("[");
@@ -151,9 +147,7 @@ export default function mainInit() {
     }
 
 
-    /* =========================================================
-        ROUTER
-        ========================================================= */
+    /* ROUTER */
     function route(path, replace = false) {
         if (PROTECTED_PAGES.has(path.slice(1)) && !state.signedIn) {
         showNotice("Sign in to continue with this demo.");
@@ -206,9 +200,7 @@ export default function mainInit() {
     }
 
 
-    /* =========================================================
-        RENDER: shared job card
-        ========================================================= */
+    /* RENDER: shared job card */
     function jobCard(job) {
         const card = document.createElement("article");
         card.className = "card jobcard";
@@ -243,17 +235,13 @@ export default function mainInit() {
     }
 
 
-    /* =========================================================
-        RENDER: Home
-        ========================================================= */
+    /* RENDER: Home */
     function renderHome() {
         fillCards("latestJobs", jobs.slice(0, 3));
     }
 
 
-    /* =========================================================
-        RENDER: Find Jobs
-        ========================================================= */
+    /* RENDER: Find Jobs */
     function checkedTypes() {
         return [...document.querySelectorAll('[name="filterType"]:checked')].map(c => c.value);
     }
@@ -331,9 +319,7 @@ export default function mainInit() {
     }
 
 
-    /* =========================================================
-        RENDER: signed-in pages
-        ========================================================= */
+    /* RENDER: signed-in pages */
     function renderApplications() {
         const body = $("applicationsBody");
         body.replaceChildren();
@@ -386,9 +372,7 @@ export default function mainInit() {
     }
 
 
-    /* =========================================================
-        ACTIONS: navigation & session
-        ========================================================= */
+    /* ACTIONS: navigation & session */
     function signout() {
         state.signedIn = false;
         route("/");
@@ -414,9 +398,7 @@ export default function mainInit() {
     window.addEventListener("popstate", () => route(location.pathname, true));
 
 
-    /* =========================================================
-        ACTIONS: Home & Find Jobs
-        ========================================================= */
+    /* ACTIONS: Home & Find Jobs */
     $("homeSearch").onsubmit = e => {
         e.preventDefault();
         state.keyword = $("homeKeyword").value.trim();
@@ -477,9 +459,7 @@ export default function mainInit() {
     $("nextPage").onclick = () => { state.page++; renderResults(); };
 
 
-    /* =========================================================
-        ACTIONS: job detail & apply
-        ========================================================= */
+    /* ACTIONS: job detail & apply */
     $("applyButton").onclick = () => route("/jobs/" + state.selected + "/apply");
     $("applyBack").onclick = () => route("/jobs/" + state.selected);
 
@@ -515,9 +495,7 @@ export default function mainInit() {
     };
 
 
-    /* =========================================================
-        ACTIONS: post a job
-        ========================================================= */
+    /* ACTIONS: post a job */
     $("postForm").onsubmit = e => {
         e.preventDefault();
         if (!$("postForm").reportValidity()) return;
@@ -546,9 +524,7 @@ export default function mainInit() {
     };
 
 
-    /* =========================================================
-        ACTIONS: sign up & sign in
-        ========================================================= */
+    /* ACTIONS: sign up & sign in */
     document.querySelectorAll("[data-role]").forEach(b => {
         b.onclick = () => {
         state.role = b.dataset.role;
@@ -590,9 +566,7 @@ export default function mainInit() {
     };
 
 
-    /* =========================================================
-        ACTIONS: profile
-        ========================================================= */
+    /* ACTIONS: profile */
     $("editProfile").onclick = () => {
         $("profileForm").hidden = false;
         $("editName").value = isPlaceholder(state.profile.name) ? "" : state.profile.name;
@@ -630,9 +604,7 @@ export default function mainInit() {
     };
 
 
-    /* =========================================================
-        INIT
-        ========================================================= */
+    /* INIT */
     route(location.pathname, true);
 
 }

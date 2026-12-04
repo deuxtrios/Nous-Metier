@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { create } from "./api/api-contact";
 
 const bodyTextStyle = {
   color: "var(--muted)",
@@ -15,8 +16,6 @@ const initialForm = {
   message: "",
 };
 
-// Form styles. Everything is scoped under .nm-contact so it won't touch
-// the photo banner or the rest of the site.
 const styles = `
   @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap");
 
@@ -124,7 +123,6 @@ const styles = `
     outline-offset: 3px;
   }
 
-  /* Success card, styled like the "Apply from anywhere" badge */
   .nm-success {
     display: flex;
     align-items: center;
@@ -171,17 +169,24 @@ const styles = `
 export default function Contact() {
   const [formData, setFormData] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
   function handleChange(e) {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    console.log("Submitted:", formData);
-    setFormData(initialForm);
-    setSubmitted(true);
+    const data = await create(formData);
+    if (!data || data.error) {
+      setError(data ? data.error : "Could not send your message. Please try again.");
+      setSubmitted(false);
+    } else {
+      setError("");
+      setFormData(initialForm);
+      setSubmitted(true);
+    }
   }
 
   return (
@@ -269,6 +274,8 @@ export default function Contact() {
                 onChange={handleChange}
               />
             </div>
+
+            {error && <p className="form-error">{error}</p>}
 
             <button type="submit" className="nm-form__button">
               Submit

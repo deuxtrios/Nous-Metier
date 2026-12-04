@@ -3,10 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { list } from "../src/api/api-job";
 import JobCard from "./JobCard";
 
-// design photos are saved in client/public/images (free photos from pexels.com)
-// job pictures are different: they are saved in MongoDB with each job
-
-// the categories shown on the home page
 const categories = [
   { name: "Food service", img: "/images/cat-food-service.jpg", alt: "Barista making coffee in a cafe" },
   { name: "Retail", img: "/images/cat-retail.jpg", alt: "Store worker arranging clothes" },
@@ -34,19 +30,19 @@ const Home = () => {
     setValues({ ...values, [name]: event.target.value });
   };
 
-  // go to the Find Jobs page and send the search words with it
+  // search from the home page
   const handleSearch = (e) => {
     e.preventDefault();
     navigate("/jobs", { state: values });
   };
 
-  // count how many jobs are in a category
+  // count jobs in a category
   const countJobs = (name) => jobs.filter(job => job.category === name).length;
 
   return (
     <section id="home" className="page active" aria-label="Home">
 
-      {/* top hero */}
+      {/* hero */}
       <div className="band hero-band">
         <div className="hero">
           <div>
@@ -115,7 +111,7 @@ const Home = () => {
         </div>
       </div>
 
-      {/* three reasons to use the site */}
+      {/* reasons */}
       <div className="perks">
         <article className="card perk">
           <span className="dot-icon orange" aria-hidden="true">1</span>
@@ -140,7 +136,7 @@ const Home = () => {
         </article>
       </div>
 
-      {/* categories with photos */}
+      {/* categories */}
       <div className="sectionhead">
         <div>
           <span className="eyebrow">Explore</span>
@@ -161,7 +157,7 @@ const Home = () => {
         ))}
       </div>
 
-      {/* newest jobs from the database */}
+      {/* latest jobs */}
       <div className="sectionhead">
         <div>
           <span className="eyebrow">Just posted</span>
@@ -210,7 +206,7 @@ const Home = () => {
         </div>
       </div>
 
-      {/* employer section */}
+      {/* employers */}
       <div className="band employer-band">
         <div className="employer">
           <div>
