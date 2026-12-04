@@ -19,12 +19,10 @@ const bodyTextStyle = {
 };
 
 
-/* =========================================================
-   Find Jobs  (list + search + filters)
-   ========================================================= */
+/* Find Jobs */
 export default function FindJobs() {
   const PAGE_SIZE = 4;
-  // search words sent from the home page (if any)
+  // search from the home page
   const start = useLocation().state || {};
   const [values, setValues] = useState({
     keyword: start.keyword || "",
@@ -172,9 +170,7 @@ export default function FindJobs() {
 }
 
 
-/* =========================================================
-   Job Detail  (suggested route: /jobs/:id)
-   ========================================================= */
+/* Job Detail */
 export function JobDetail() {
   const { id } = useParams();
   const [saved, setSaved] = useState(false);
@@ -286,9 +282,7 @@ export function JobDetail() {
 }
 
 
-/* =========================================================
-   Apply  (suggested route: /jobs/:id/apply)
-   ========================================================= */
+/* Apply */
 export function ApplyJob() {
   const { id } = useParams();
   const [job, setJob] = useState({ title: "", company: "", location: "", type: "", category: "" });

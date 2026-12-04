@@ -5,7 +5,7 @@ export default function JobCard({ job }) {
   return (
     <article className="card jobcard">
       <div className="jobcard-top">
-        {/* the job picture comes from MongoDB */}
+        {/* picture from MongoDB */}
         <img className="jobcard-img" src={"/api/jobs/photo/" + job._id} alt={job.company + " logo"} width="52" height="52" />
         <div>
           <h3>{job.title}</h3>

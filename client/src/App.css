@@ -1,6 +1,4 @@
-/* =========================================================
-    1. Base - colours come from our logo (navy + orange)
-    ========================================================= */
+/* Base */
 :root {
   --navy: #12263f;
   --navy-2: #1c3658;
@@ -95,7 +93,7 @@ main.wrap {
 
 .soft { color: var(--muted); line-height: 1.65; }
 
-/* a full-width coloured band inside the page */
+/* full-width band */
 .band {
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
@@ -103,9 +101,7 @@ main.wrap {
 }
 
 
-/* =========================================================
-    2. Header & navigation
-    ========================================================= */
+/* Header & navigation */
 .topbar {
   position: sticky;
   top: 0;
@@ -215,9 +211,7 @@ main.wrap {
 .mobile-links button { text-align: left; }
 
 
-/* =========================================================
-    3. Shared components (buttons, cards, forms, tags)
-    ========================================================= */
+/* Shared components */
 .btn {
   text-decoration: none;
   display: inline-flex;
@@ -428,9 +422,7 @@ input[type=file] { padding: 9px; }
 }
 
 
-/* =========================================================
-    4. Footer
-    ========================================================= */
+/* Footer */
 .footer {
   background: #0b1a2d;
   color: #c9d3e2;
@@ -474,9 +466,7 @@ input[type=file] { padding: 9px; }
 .footer strong { color: #fff; }
 
 
-/* =========================================================
-    5. Job cards
-    ========================================================= */
+/* Job cards */
 .jobgrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -555,9 +545,7 @@ input[type=file] { padding: 9px; }
 }
 
 
-/* =========================================================
-    6. Home
-    ========================================================= */
+/* Home */
 .hero-band {
   margin-top: -34px;
   padding-top: 64px;
@@ -845,9 +833,7 @@ input[type=file] { padding: 9px; }
 }
 
 
-/* =========================================================
-    7. Find Jobs, job detail & apply
-    ========================================================= */
+/* Find Jobs, job detail & apply */
 .jobs-layout {
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr);
@@ -912,9 +898,7 @@ input[type=file] { padding: 9px; }
 .help { padding: 24px; height: max-content; }
 
 
-/* =========================================================
-    8. Sign up & Sign in
-    ========================================================= */
+/* Sign up & Sign in */
 .authpage {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -989,9 +973,7 @@ input[type=file] { padding: 9px; }
 .segment button.active { background: var(--navy); color: #fff; }
 
 
-/* =========================================================
-    9. About & contact banners
-    ========================================================= */
+/* About & contact banners */
 .photo-banner {
   position: relative;
   height: 300px;
@@ -1028,9 +1010,7 @@ input[type=file] { padding: 9px; }
 .photo-banner .eyebrow { color: var(--orange); }
 
 
-/* =========================================================
-    10. Dashboard, applications & profile
-    ========================================================= */
+/* Dashboard, applications & profile */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1072,9 +1052,7 @@ input[type=file] { padding: 9px; }
 }
 
 
-/* =========================================================
-    11. Small helper classes used in the pages
-    ========================================================= */
+/* Small helper classes used in the pages */
 .flex { display: flex; }
 .flex-wrap { flex-wrap: wrap; }
 .items-center { align-items: center; }
@@ -1110,9 +1088,7 @@ input[type=file] { padding: 9px; }
 .text-3xl { font-size: 30px; }
 
 
-/* =========================================================
-    12. Job pictures and form messages
-    ========================================================= */
+/* Job pictures and form messages */
 .jobcard-img {
   width: 52px;
   height: 52px;
@@ -1143,9 +1119,7 @@ input[type=file] { padding: 9px; }
 }
 
 
-/* =========================================================
-    13. Responsive (tablet and phone)
-    ========================================================= */
+/* Responsive */
 @media (max-width: 1050px) {
   .navpill a { padding: 9px 11px; }
   .account { gap: 7px; }
