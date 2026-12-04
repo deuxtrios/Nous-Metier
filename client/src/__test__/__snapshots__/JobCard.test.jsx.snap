@@ -1,0 +1,75 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`JobCard matches the snapshot 1`] = `
+<DocumentFragment>
+  <article
+    class="card jobcard"
+  >
+    <div
+      class="jobcard-top"
+    >
+      <img
+        alt="Cafe Lune logo"
+        class="jobcard-img"
+        height="52"
+        src="/api/jobs/photo/123"
+        width="52"
+      />
+      <div>
+        <h3>
+          Barista
+        </h3>
+        <p
+          class="company"
+        >
+          Cafe Lune
+        </p>
+      </div>
+    </div>
+    <p
+      class="place"
+    >
+      Toronto, ON
+    </p>
+    <div
+      class="tags"
+    >
+      <span
+        class="tag"
+      >
+        Part-time
+      </span>
+      <span
+        class="tag"
+      >
+        Food service
+      </span>
+      <span
+        class="tag teal"
+      >
+        Open to applicants abroad
+      </span>
+    </div>
+    <p>
+      Make coffee and serve customers.
+    </p>
+    <div
+      class="bottom"
+    >
+      <span
+        class="pay"
+      >
+        $18.00/hr
+      </span>
+      <a
+        aria-label="View job: Barista"
+        class="btn small"
+        data-discover="true"
+        href="/jobs/123"
+      >
+        View job
+      </a>
+    </div>
+  </article>
+</DocumentFragment>
+`;
