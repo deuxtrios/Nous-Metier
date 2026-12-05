@@ -21,6 +21,11 @@ app.use('/', userRoutes)
 app.use('/', authRoutes)
 app.use('/', jobRoutes)
 app.use('/', contactRoutes)
+
+// open React pages like /contact directly
+app.get(/^\/(?!api|auth).*/, (req, res) => {
+    res.sendFile(path.join(CURRENT_WORKING_DIR, 'dist/app/index.html'))
+})
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
