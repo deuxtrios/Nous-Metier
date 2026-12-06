@@ -10,7 +10,7 @@ describe('Nous Métier - landing page and navigation', () => {
 
   it('shows the site name and main heading', () => {
     cy.contains('Nous Métier').should('be.visible');
-    cy.contains('Find work in Canada').should('be.visible');
+    cy.contains('Find work that fits your life').should('be.visible');
   });
 
   it('shows the navbar links and auth buttons', () => {
@@ -23,8 +23,8 @@ describe('Nous Métier - landing page and navigation', () => {
   });
 
   it('shows the job search form', () => {
-    cy.contains('Keyword').should('be.visible');
-    cy.contains('Location').should('be.visible');
+    cy.get('#homeKeyword').should('be.visible');
+    cy.get('#homeLocation').should('be.visible');
     cy.contains('Search jobs').should('be.visible');
   });
 
