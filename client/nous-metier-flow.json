@@ -1,0 +1,410 @@
+{
+    "title": "nous-metier-flow",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 1039,
+            "height": 695,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "http://localhost:5173/signup",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "http://localhost:5173/signup",
+                    "title": "Nous Métier | Jobs & Careers"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Home"
+                ],
+                [
+                    "nav > a:nth-of-type(1)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/header/div/nav/a[1]"
+                ],
+                [
+                    "pierce/nav > a:nth-of-type(1)"
+                ]
+            ],
+            "offsetY": 12.19999885559082,
+            "offsetX": 36.42498779296875
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Job title or keyword"
+                ],
+                [
+                    "#homeKeyword"
+                ],
+                [
+                    "xpath///*[@id=\"homeKeyword\"]"
+                ],
+                [
+                    "pierce/#homeKeyword"
+                ]
+            ],
+            "offsetY": 23.17498779296875,
+            "offsetX": 113
+        },
+        {
+            "type": "change",
+            "value": "Barista",
+            "selectors": [
+                [
+                    "aria/Job title or keyword"
+                ],
+                [
+                    "#homeKeyword"
+                ],
+                [
+                    "xpath///*[@id=\"homeKeyword\"]"
+                ],
+                [
+                    "pierce/#homeKeyword"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Search jobs"
+                ],
+                [
+                    "main button"
+                ],
+                [
+                    "xpath///*[@id=\"home\"]/div[1]/div/div[1]/form/button"
+                ],
+                [
+                    "pierce/main button"
+                ],
+                [
+                    "text/Search jobs"
+                ]
+            ],
+            "offsetY": 19.17498779296875,
+            "offsetX": 70.42498779296875
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/View job: Barista"
+                ],
+                [
+                    "main a"
+                ],
+                [
+                    "xpath///*[@id=\"resultsGrid\"]/article/div[3]/a"
+                ],
+                [
+                    "pierce/main a"
+                ],
+                [
+                    "text/View job"
+                ]
+            ],
+            "offsetY": 18.637481689453125,
+            "offsetX": 46.2249755859375
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Save job"
+                ],
+                [
+                    "#saveButton"
+                ],
+                [
+                    "xpath///*[@id=\"saveButton\"]"
+                ],
+                [
+                    "pierce/#saveButton"
+                ]
+            ],
+            "offsetY": 31.887481689453125,
+            "offsetX": 95
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Main navigation",
+                    "aria/Contact"
+                ],
+                [
+                    "header > div a:nth-of-type(4)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/header/div/nav/a[4]"
+                ],
+                [
+                    "pierce/header > div a:nth-of-type(4)"
+                ]
+            ],
+            "offsetY": 15.19999885559082,
+            "offsetX": 55.33746337890625
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/First Name"
+                ],
+                [
+                    "#firstName"
+                ],
+                [
+                    "xpath///*[@id=\"firstName\"]"
+                ],
+                [
+                    "pierce/#firstName"
+                ]
+            ],
+            "offsetY": 17.79998779296875,
+            "offsetX": 230.39999389648438
+        },
+        {
+            "type": "change",
+            "value": "Test ",
+            "selectors": [
+                [
+                    "aria/First Name"
+                ],
+                [
+                    "#firstName"
+                ],
+                [
+                    "xpath///*[@id=\"firstName\"]"
+                ],
+                [
+                    "pierce/#firstName"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Last Name"
+                ],
+                [
+                    "#lastName"
+                ],
+                [
+                    "xpath///*[@id=\"lastName\"]"
+                ],
+                [
+                    "pierce/#lastName"
+                ]
+            ],
+            "offsetY": 18.79998779296875,
+            "offsetX": 52.39996337890625
+        },
+        {
+            "type": "change",
+            "value": "User",
+            "selectors": [
+                [
+                    "aria/Last Name"
+                ],
+                [
+                    "#lastName"
+                ],
+                [
+                    "xpath///*[@id=\"lastName\"]"
+                ],
+                [
+                    "pierce/#lastName"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Email"
+                ],
+                [
+                    "#email"
+                ],
+                [
+                    "xpath///*[@id=\"email\"]"
+                ],
+                [
+                    "pierce/#email"
+                ]
+            ],
+            "offsetY": 19,
+            "offsetX": 282.3999938964844
+        },
+        {
+            "type": "change",
+            "value": "testuser@test.com",
+            "selectors": [
+                [
+                    "aria/Email"
+                ],
+                [
+                    "#email"
+                ],
+                [
+                    "xpath///*[@id=\"email\"]"
+                ],
+                [
+                    "pierce/#email"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Company (optional)"
+                ],
+                [
+                    "#company"
+                ],
+                [
+                    "xpath///*[@id=\"company\"]"
+                ],
+                [
+                    "pierce/#company"
+                ]
+            ],
+            "offsetY": 7.20001220703125,
+            "offsetX": 190.39999389648438
+        },
+        {
+            "type": "change",
+            "value": "testuser",
+            "selectors": [
+                [
+                    "aria/Company (optional)"
+                ],
+                [
+                    "#company"
+                ],
+                [
+                    "xpath///*[@id=\"company\"]"
+                ],
+                [
+                    "pierce/#company"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Message"
+                ],
+                [
+                    "#message"
+                ],
+                [
+                    "xpath///*[@id=\"message\"]"
+                ],
+                [
+                    "pierce/#message"
+                ]
+            ],
+            "offsetY": 57,
+            "offsetX": 162.39999389648438
+        },
+        {
+            "type": "change",
+            "value": "test thanks ",
+            "selectors": [
+                [
+                    "aria/Message"
+                ],
+                [
+                    "#message"
+                ],
+                [
+                    "xpath///*[@id=\"message\"]"
+                ],
+                [
+                    "pierce/#message"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Submit"
+                ],
+                [
+                    "main button"
+                ],
+                [
+                    "xpath///*[@id=\"contact\"]/div[2]/div/form/button"
+                ],
+                [
+                    "pierce/main button"
+                ],
+                [
+                    "text/Submit"
+                ]
+            ],
+            "offsetY": 31.829864501953125,
+            "offsetX": 62.399993896484375
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/[role=\"banner\"]",
+                    "aria/Sign in"
+                ],
+                [
+                    "header > div a.linkbtn"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/header/div/div/a[1]"
+                ],
+                [
+                    "pierce/header > div a.linkbtn"
+                ]
+            ],
+            "offsetY": 21.19999885559082,
+            "offsetX": 38.17498779296875
+        }
+    ]
+}
