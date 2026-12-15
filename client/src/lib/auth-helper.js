@@ -8,6 +8,11 @@ const auth = {
     else return false
   },
 
+  isEmployer() {
+    const jwt = this.isAuthenticated()
+    return !!(jwt && jwt.user && jwt.user.accountType === 'Employer')
+  },
+
   authenticate(jwt, cb) {
     if (typeof window !== 'undefined')
       sessionStorage.setItem('jwt', JSON.stringify(jwt))

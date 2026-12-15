@@ -9,6 +9,7 @@ export default function Header() {
   useLocation();
   const jwt = auth.isAuthenticated();
   const signedIn = !!jwt;
+  const employer = auth.isEmployer();
   const initials = signedIn ? jwt.user.name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase() : "";
   const onSignOut = () => auth.clearJWT(() => navigate("/"));
 
@@ -30,7 +31,7 @@ export default function Header() {
 
         {signedIn ? (
           <div className="account">
-            <Link to="/post-job" className="btn secondary">+ Post a Job</Link>
+            {employer && <Link to="/post-job" className="btn secondary">+ Post a Job</Link>}
             <NavLink to="/profile" className="linkbtn">My Profile</NavLink>
             <Link to="/profile" className="avatar" aria-label="My profile">{initials}</Link>
             <button type="button" className="linkbtn" onClick={onSignOut}>Sign out</button>
@@ -67,7 +68,7 @@ export default function Header() {
               <Link to="/users" className="linkbtn" onClick={close}>Users</Link>
               <Link to="/applications" className="linkbtn" onClick={close}>My Applications</Link>
               <Link to="/profile" className="linkbtn" onClick={close}>My profile</Link>
-              <Link to="/post-job" className="linkbtn" onClick={close}>+ Post a Job</Link>
+              {employer && <Link to="/post-job" className="linkbtn" onClick={close}>+ Post a Job</Link>}
               <button type="button" className="linkbtn" onClick={() => { close(); onSignOut(); }}>Sign out</button>
             </>
           ) : (

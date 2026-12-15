@@ -104,6 +104,21 @@ export default function PostJob() {
   if (values.redirect) {
     return <Navigate to={"/jobs/" + values.redirect} />;
   }
+  if (!id && !auth.isEmployer()) {
+    return (
+      <section id="post-job" className="page active" aria-label="Post a Job">
+        <div className="pageintro">
+          <h1 className="canva-text">Post a Job</h1>
+          <p className="canva-text" style={bodyTextStyle}>
+            Only employer accounts can post jobs. You are signed in as a job seeker.
+          </p>
+          <p>
+            <Link className="btn" to="/jobs">Find jobs</Link>
+          </p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="post-job" className="page active" aria-label="Post a Job">
