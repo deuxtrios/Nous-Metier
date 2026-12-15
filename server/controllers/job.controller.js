@@ -1,4 +1,5 @@
 import Job from "../models/job.model.js";
+import User from "../models/user.model.js";
 import extend from "lodash/extend.js";
 import errorHandler from "../helpers/dbErrorHandler.js";
 import formidable from "formidable";
@@ -133,4 +134,20 @@ const isPoster = (req, res, next) => {
     next();
 };
 
-export default { create, list, jobByID, read, photo, defaultPhoto, update, remove, isPoster };
+const isEmployer = async (req, res, next) => {
+    try {
+        const user = await User.findById(req.auth._id).select("accountType");
+        if (!user || user.accountType !== "Employer") {
+            return res.status(403).json({
+                error: "Only employer accounts can post jobs"
+            });
+        }
+        next();
+    } catch (err) {
+        return res.status(400).json({
+            error: "Could not check the user account"
+        });
+    }
+};
+
+export default { create, list, jobByID, read, photo, defaultPhoto, update, remove, isPoster, isEmployer };

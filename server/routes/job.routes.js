@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.route('/api/jobs')
 .get(jobCtrl.list)
-.post(authCtrl.requireSignin, jobCtrl.create)
+.post(authCtrl.requireSignin, jobCtrl.isEmployer, jobCtrl.create)
 
 router.route('/api/jobs/photo/:jobId')
 .get(jobCtrl.photo, jobCtrl.defaultPhoto)
